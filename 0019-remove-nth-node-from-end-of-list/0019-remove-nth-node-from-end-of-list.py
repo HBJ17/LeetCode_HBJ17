@@ -1,26 +1,21 @@
 class Solution:
     def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
 
-        k = 0
-        temp = head
+        dummy = ListNode(0, head)
 
-        while temp:
-            k += 1
-            temp = temp.next
+        fast = dummy
+        slow = dummy
 
-        t = k - n
+        for i in range(n):
+            fast = fast.next
 
-        if t == 0:
-            return head.next
+        while fast.next:
+            fast = fast.next
+            slow = slow.next
 
-        temp = head
+        slow.next = slow.next.next
 
-        for i in range(t - 1):
-            temp = temp.next
-
-        temp.next = temp.next.next
-
-        return head
+        return dummy.next
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
