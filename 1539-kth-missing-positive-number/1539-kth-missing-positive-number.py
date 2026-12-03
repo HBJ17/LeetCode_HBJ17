@@ -1,17 +1,12 @@
 class Solution:
     def findKthPositive(self, arr: list[int], k: int) -> int:
-        seen = set(arr)
-        missing = []
+        for num in arr:
+            if num <= k:
+                k += 1
+            else:
+                break
 
-        t = 1
-
-        while len(missing) < k:
-            if t not in seen:
-                missing.append(t)
-
-            t += 1
-
-        return missing[-1]
+        return k
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
