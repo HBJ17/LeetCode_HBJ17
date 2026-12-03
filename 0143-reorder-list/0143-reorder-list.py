@@ -1,30 +1,27 @@
 class Solution:
     def reorderList(self, head: ListNode | None) -> None:
+
+        stack = []
         temp = head
-        l = []
 
         while temp:
-            l.append(temp.val)
+            stack.append(temp)
             temp = temp.next
 
-        n = len(l)
-
-        i = 0
-        k = n - 1
         temp = head
+        n = len(stack)
 
-        while i < k:
-            temp.val = l[i]
-            temp = temp.next
+        for i in range(n // 2):
+            last = stack.pop()
 
-            temp.val = l[k]
-            temp = temp.next
+            nextNode = temp.next
 
-            i += 1
-            k -= 1
+            temp.next = last
+            last.next = nextNode
 
-        if i == k:
-            temp.val = l[i]
+            temp = nextNode
+
+        temp.next = None
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
