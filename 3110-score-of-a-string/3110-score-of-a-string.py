@@ -3,7 +3,20 @@ class Solution:
         score = 0
 
         for i in range(len(s) - 1):
-            score += abs(ord(s[i]) - ord(s[i+1]))
+            a = 0
+            b = 0
+
+            for j in range(26):
+                if s[i] == chr(97 + j):
+                    a = 97 + j
+
+                if s[i + 1] == chr(97 + j):
+                    b = 97 + j
+
+            if a > b:
+                score += a - b
+            else:
+                score += b - a
 
         return score
 
