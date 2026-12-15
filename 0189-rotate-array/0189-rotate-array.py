@@ -1,12 +1,18 @@
 class Solution:
     def rotate(self, nums: list[int], k: int) -> None:
-        k = k % len(nums)
-        for i in range(k):
-            last = nums[len(nums) - 1]
-            for j in range(len(nums)-1,0,-1):
-                nums[j] = nums[j-1]
-            nums[0] = last
+        def reverse(nums,left,right):
+            while(left < right):
+                temp = nums[left]
+                nums[left] = nums[right]
+                nums[right] = temp
+
+                left+=1
+                right-=1
         
+        k = k %len(nums)
+        reverse(nums,0,len(nums)-1)
+        reverse(nums,0,k-1)
+        reverse(nums,k,len(nums)-1)
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
