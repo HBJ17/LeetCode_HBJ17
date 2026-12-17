@@ -1,12 +1,13 @@
 class Solution:
     def singleNumber(self, nums: list[int]) -> int:
-        for i in range(len(nums)):
-            c = 0
-            for j in range(len(nums)):
-                if(nums[i] == nums[j]):
-                    c = c + 1
-            if(c == 1):
-                return nums[i]
+        freq = {}
+
+        for i in nums:
+            freq[i] = freq.get(i, 0) + 1
+
+        for i in freq:
+            if freq[i] == 1:
+                return i
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
