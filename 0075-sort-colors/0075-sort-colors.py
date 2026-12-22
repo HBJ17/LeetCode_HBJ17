@@ -1,22 +1,22 @@
 class Solution:
     def sortColors(self, nums: List[int]) -> None:
-        count0 = nums.count(0)
-        count1 = nums.count(1)
-        count2 = nums.count(2)
+        low = 0
+        mid = 0
+        high = len(nums) - 1
 
-        i = 0
+        while mid <= high:
 
-        for _ in range(count0):
-            nums[i] = 0
-            i += 1
+            if nums[mid] == 0:
+                nums[low], nums[mid] = nums[mid], nums[low]
+                low += 1
+                mid += 1
 
-        for _ in range(count1):
-            nums[i] = 1
-            i += 1
+            elif nums[mid] == 1:
+                mid += 1
 
-        for _ in range(count2):
-            nums[i] = 2
-            i += 1
+            else:
+                nums[mid], nums[high] = nums[high], nums[mid]
+                high -= 1
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
